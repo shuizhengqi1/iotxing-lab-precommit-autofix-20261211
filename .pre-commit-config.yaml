@@ -4,3 +4,11 @@ repos:
     hooks:
       - id: ruff-check
         args: [--fix]
+  - repo: local
+    hooks:
+      - id: tested-tree-guard
+        name: tested-tree-guard
+        entry: python scripts/tested_tree_guard.py check
+        language: system
+        pass_filenames: false
+        always_run: true
