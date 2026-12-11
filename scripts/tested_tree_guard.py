@@ -119,10 +119,12 @@ def cmd_check(argv):
     if work != staged:
         print("--- staged for commit -> working tree (a hook changed files)")
         print(git("diff", staged, work, check=False))
-    print("Look at the change above. If it is intended, re-run the tests on it,")
-    print("record again, and commit. If it is not intended, restore the tested")
-    print("content and keep the hook from changing it (for example, mark a")
-    print("side-effect import, or drop --fix from the hook).")
+    print("Read the diff above before doing anything else.")
+    print("- If a hook removed or rewrote code, restore the tested content and")
+    print("  keep the hook from changing it (mark a side-effect import, or drop")
+    print("  --fix from the hook).")
+    print("- Re-running the tests and recording again only proves the new content")
+    print("  passes the tests you have. It does not prove the hook's change is safe.")
     return 1
 
 
